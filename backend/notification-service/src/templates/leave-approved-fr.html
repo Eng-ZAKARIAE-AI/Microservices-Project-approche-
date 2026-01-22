@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande de congé approuvée</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; background: #f9f9f9; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 30px 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .content { padding: 30px 20px; background: white; }
+        .section { margin-bottom: 20px; }
+        .label { font-weight: bold; color: #10b981; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .value { margin-top: 5px; font-size: 16px; }
+        .divider { border-top: 2px solid #e0e0e0; margin: 20px 0; }
+        .success-badge { display: inline-block; background: #10b981; color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+        .footer { background: #f0f0f0; padding: 20px; text-align: center; font-size: 12px; color: #666; }
+        .footer a { color: #10b981; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Votre Demande de Congé a été Approuvée</h1>
+        </div>
+        <div class="content">
+            <p>Bonne nouvelle, {{recipientName}}!</p>
+            <p>Votre demande de congé a été approuvée. Voici les détails:</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <span class="success-badge">✓ APPROUVÉE</span>
+            </div>
+            
+            <div class="section">
+                <div class="label">📅 Période de congé</div>
+                <div class="value">{{leaveStartDate}} au {{leaveEndDate}}</div>
+            </div>
+            
+            <div class="section">
+                <div class="label">✔️ Approuvé par</div>
+                <div class="value">{{approverName}}</div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <p style="font-size: 16px; color: #10b981; font-weight: bold;">Profitez bien de votre congé! Vous l'avez mérité! 🎉</p>
+            
+            <p style="margin-top: 30px; color: #999; font-size: 13px;">
+                Cet email a été généré automatiquement. Veuillez ne pas répondre directement à cet email.
+            </p>
+        </div>
+        <div class="footer">
+            <p>© {{currentYear}} Gestion des Congés. Tous droits réservés.</p>
+            <p><a href="https://gestionconges.com">Accéder au portail</a></p>
+        </div>
+    </div>
+</body>
+</html>

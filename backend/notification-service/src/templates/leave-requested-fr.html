@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvelle demande de congé</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; background: #f9f9f9; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .content { padding: 30px 20px; background: white; }
+        .section { margin-bottom: 20px; }
+        .label { font-weight: bold; color: #667eea; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .value { margin-top: 5px; font-size: 16px; }
+        .divider { border-top: 2px solid #e0e0e0; margin: 20px 0; }
+        .button-container { text-align: center; margin-top: 30px; }
+        .button { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 30px; text-decoration: none; border-radius: 25px; font-weight: bold; }
+        .footer { background: #f0f0f0; padding: 20px; text-align: center; font-size: 12px; color: #666; }
+        .footer a { color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Nouvelle Demande de Congé</h1>
+        </div>
+        <div class="content">
+            <p>Bonjour,</p>
+            <p>Une nouvelle demande de congé a été soumise et nécessite votre attention.</p>
+            
+            <div class="section">
+                <div class="label">👤 Employé</div>
+                <div class="value">{{recipientName}}</div>
+            </div>
+            
+            <div class="section">
+                <div class="label">📅 Période de congé demandée</div>
+                <div class="value">{{leaveStartDate}} au {{leaveEndDate}}</div>
+            </div>
+            
+            <div class="section">
+                <div class="label">💬 Raison</div>
+                <div class="value">{{reason}}</div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <p>Veuillez vous connecter à votre espace administrateur pour examiner et approuver ou refuser cette demande.</p>
+            
+            <div class="button-container">
+                <a href="https://gestionconges.com/dashboard/admin" class="button">Accéder au Tableau de Bord</a>
+            </div>
+            
+            <p style="margin-top: 30px; color: #999; font-size: 13px;">
+                Cet email a été généré automatiquement. Veuillez ne pas répondre directement à cet email.
+            </p>
+        </div>
+        <div class="footer">
+            <p>© {{currentYear}} Gestion des Congés. Tous droits réservés.</p>
+            <p><a href="https://gestionconges.com">Accéder au portail</a></p>
+        </div>
+    </div>
+</body>
+</html>

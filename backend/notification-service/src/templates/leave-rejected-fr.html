@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande de congé refusée</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; background: #f9f9f9; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; padding: 30px 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .content { padding: 30px 20px; background: white; }
+        .section { margin-bottom: 20px; }
+        .label { font-weight: bold; color: #ef4444; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .value { margin-top: 5px; font-size: 16px; }
+        .divider { border-top: 2px solid #e0e0e0; margin: 20px 0; }
+        .rejection-badge { display: inline-block; background: #ef4444; color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+        .info-box { background: #fef2f2; padding: 15px; border-left: 4px solid #ef4444; margin: 20px 0; }
+        .footer { background: #f0f0f0; padding: 20px; text-align: center; font-size: 12px; color: #666; }
+        .footer a { color: #ef4444; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>❌ Votre Demande de Congé a été Refusée</h1>
+        </div>
+        <div class="content">
+            <p>Bonjour {{recipientName}},</p>
+            <p>Malheureusement, votre demande de congé a été refusée. Voici les détails:</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <span class="rejection-badge">✗ REFUSÉE</span>
+            </div>
+            
+            <div class="section">
+                <div class="label">📅 Période demandée</div>
+                <div class="value">{{leaveStartDate}} au {{leaveEndDate}}</div>
+            </div>
+            
+            <div class="info-box">
+                <div class="label">💬 Motif du refus</div>
+                <div class="value" style="color: #ef4444;">{{rejectionReason}}</div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <p style="font-size: 15px;">
+                Vous pouvez soumettre une nouvelle demande pour une période différente ou contacter votre administrateur pour plus de détails.
+            </p>
+            
+            <p style="margin-top: 30px; color: #999; font-size: 13px;">
+                Cet email a été généré automatiquement. Veuillez ne pas répondre directement à cet email.
+            </p>
+        </div>
+        <div class="footer">
+            <p>© {{currentYear}} Gestion des Congés. Tous droits réservés.</p>
+            <p><a href="https://gestionconges.com">Accéder au portail</a></p>
+        </div>
+    </div>
+</body>
+</html>

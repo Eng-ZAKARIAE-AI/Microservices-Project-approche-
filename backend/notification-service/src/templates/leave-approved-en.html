@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave request approved</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; background: #f9f9f9; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 30px 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .content { padding: 30px 20px; background: white; }
+        .section { margin-bottom: 20px; }
+        .label { font-weight: bold; color: #10b981; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .value { margin-top: 5px; font-size: 16px; }
+        .divider { border-top: 2px solid #e0e0e0; margin: 20px 0; }
+        .success-badge { display: inline-block; background: #10b981; color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+        .footer { background: #f0f0f0; padding: 20px; text-align: center; font-size: 12px; color: #666; }
+        .footer a { color: #10b981; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Your Leave Request Has Been Approved</h1>
+        </div>
+        <div class="content">
+            <p>Good news, {{recipientName}}!</p>
+            <p>Your leave request has been approved. Here are the details:</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <span class="success-badge">✓ APPROVED</span>
+            </div>
+            
+            <div class="section">
+                <div class="label">📅 Leave Period</div>
+                <div class="value">{{leaveStartDate}} to {{leaveEndDate}}</div>
+            </div>
+            
+            <div class="section">
+                <div class="label">✔️ Approved by</div>
+                <div class="value">{{approverName}}</div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <p style="font-size: 16px; color: #10b981; font-weight: bold;">Enjoy your well-deserved break! 🎉</p>
+            
+            <p style="margin-top: 30px; color: #999; font-size: 13px;">
+                This email was generated automatically. Please do not reply directly to this email.
+            </p>
+        </div>
+        <div class="footer">
+            <p>© {{currentYear}} Leave Management. All rights reserved.</p>
+            <p><a href="https://gestionconges.com">Access portal</a></p>
+        </div>
+    </div>
+</body>
+</html>

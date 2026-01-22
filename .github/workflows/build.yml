@@ -1,0 +1,63 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: gestion_conges
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "18"
+          cache: "npm"
+
+      - name: Install dependencies (Frontend)
+        run: npm install
+
+      - name: Build Frontend
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:3001
+
+      - name: Install dependencies (User Service)
+        run: |
+          cd backend/user-service
+          npm install
+
+      - name: Build User Service
+        run: |
+          cd backend/user-service
+          npm run build
+
+      - name: Install dependencies (Leave Service)
+        run: |
+          cd backend/leave-service
+          npm install
+
+      - name: Build Leave Service
+        run: |
+          cd backend/leave-service
+          npm run build
